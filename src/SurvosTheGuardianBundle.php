@@ -6,6 +6,9 @@ declare(strict_types=1);
 
 namespace Survos\TheGuardianBundle;
 
+use Survos\Kit\AbstractSurvosBundle;
+use Survos\Kit\Routing\ConfigurableRoutesInterface;
+use Survos\Kit\Traits\HasConfigurableRoutes;
 use Survos\SimpleDatatables\SurvosSimpleDatatablesBundle;
 use Survos\TheGuardianBundle\Command\TheGuardianListCommand;
 use Survos\TheGuardianBundle\Controller\TheGuardianController;
@@ -14,12 +17,15 @@ use Survos\TheGuardianBundle\Twig\TwigExtension;
 use Symfony\Component\Config\Definition\Configurator\DefinitionConfigurator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
-use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
 
-class SurvosTheGuardianBundle extends AbstractBundle
+class SurvosTheGuardianBundle extends AbstractSurvosBundle implements ConfigurableRoutesInterface
 {
+    use HasConfigurableRoutes;
+
     public function loadExtension(array $config, ContainerConfigurator $container, ContainerBuilder $builder): void
     {
+        parent::loadExtension($config, $container, $builder);
+
         // get all bundles https://symfony.com/doc/current/bundles/prepend_extension.html
         $bundles = $builder->getParameter('kernel.bundles');
         $hasSimpleDatatables = in_array(SurvosSimpleDatatablesBundle::class, array_values($bundles));
@@ -55,6 +61,7 @@ class SurvosTheGuardianBundle extends AbstractBundle
 
     public function configure(DefinitionConfigurator $definition): void
     {
+        $this->addRouteOptions($definition->rootNode()->children(), '/the-guardian');
         $rootNode = $definition->rootNode();
         $rootNode
             ->children()
