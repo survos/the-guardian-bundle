@@ -21,7 +21,15 @@ class TheGuardianService
         private ?GuardianAPI $guardianAPI = null,
         private ?CacheInterface $cache = null,
     ) {
-        $this->guardianAPI = new GuardianAPI($this->apiKey);
+    }
+
+    private function client(): GuardianAPI
+    {
+        if (!class_exists(GuardianAPI::class)) {
+            throw new \LogicException('To use The Guardian API, run "composer require nonsoniyi/the-guardian-api-client".');
+        }
+
+        return $this->guardianAPI ??= new GuardianAPI($this->apiKey);
     }
 
     public function fetch(APIEntity $apiEntity)
@@ -46,11 +54,11 @@ class TheGuardianService
 
     public function contentApi(): Content
     {
-        return $this->guardianAPI->content();
+        return $this->client()->content();
     }
 
     public function tagsApi(): Tags
     {
-        return $this->guardianAPI->tags();
+        return $this->client()->tags();
     }
 }

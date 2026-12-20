@@ -14,7 +14,6 @@
         "symfony/dependency-injection": "^8.1",
         "symfony/http-kernel": "^8.1",
         "twig/twig": "^3.4|^4.0",
-        "nonsoniyi/the-guardian-api-client": "^1.0",
         "symfony/form": "^8.1",
         "symfony/console": "^8.1"
     },
@@ -41,6 +40,7 @@
         }
     },
     "suggest": {
+        "nonsoniyi/the-guardian-api-client": "^1.0 for Guardian API calls",
         "survos/simple-datatables-bundle": "searchable/sortable tables when browsing"
     }
 }

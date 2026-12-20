@@ -8,6 +8,7 @@ Still under development, feedback welcome!
 ```bash
 symfony new the-guardian-demo --webapp && cd the-guardian-demo
 composer require survos/the-guardian-bundle
+composer require nonsoniyi/the-guardian-api-client
 ```
 
 composer config repositories.survos_guardian_bundle '{"type": "path", "url": "../survos/packages/the-guardian-bundle"}'
@@ -24,6 +25,7 @@ Create a new Symfony project.
 ```bash
 symfony new the-guardian-demo --webapp && cd the-guardian-demo
 composer require survos/the-guardian-bundle
+composer require nonsoniyi/the-guardian-api-client
 bin/console the-guardian:list
 ```
 
